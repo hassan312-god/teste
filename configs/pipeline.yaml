@@ -1,0 +1,47 @@
+paths:
+  sources_md: training/sources/SOURCES.md
+  raw_dir: data/raw
+  output_dir: data/processed
+  sample_input: tests/fixtures/sample_raw.jsonl
+  sample_output: data/sample_out
+
+allowed_licenses:
+  - "CC0-1.0"
+  - "Etalab-2.0"
+  - "CC-BY-4.0"
+  - "ODC-By-1.0"
+  - "MIT"
+  - "BSD-3-Clause"
+  - "Apache-2.0"
+  - "CC-BY-SA-4.0"
+
+# Sources suspendues (audit Astra, points 2 et 3) : base juridique ou echantillon non verifie.
+disabled_sources:
+  project_gutenberg: "Statut CC0 non demontre pour l'oeuvre et le territoire."
+  europarl_corpus: "Statut CC0 non demontre ; archive tgz declaree comme txt."
+  kl3m_legal_public: "Echantillon = endpoint de metadonnees ; provenance par element a prouver."
+  the_stack_v2_perm: "Echantillon = fichier LICENSE d'un autre depot ; notices par fichier a prouver."
+
+fetch:
+  timeout_s: 30
+  max_bytes: 5000000
+  user_agent: "cortex-data-pipeline/1.0 (+https://github.com/hassan312-god/teste)"
+  respect_robots: true
+
+clean:
+  min_chars: 80
+  allowed_languages: ["fr", "en"]
+  langdetect_seed: 0
+
+pii:
+  fail_on_residual: true
+
+dedup:
+  num_perm: 128
+  seed: 42
+  threshold: 0.8
+  shingle_words: 3
+
+output:
+  format: jsonl
+  filename: dataset.jsonl
